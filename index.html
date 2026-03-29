@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MUTTAQI | SS2025 Drop</title>
+  <meta name="description" content="MUTTAQI drop page. Mobile-first streetwear presentation." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MUTTAQI | SS2025 Drop" />
+  <meta property="og:description" content="Streetwear drop page for MUTTAQI." />
+  <meta property="og:image" content="assets/og-cover.jpg" />
+  <meta property="og:url" content="https://example.com" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MUTTAQI | SS2025 Drop" />
+  <meta name="twitter:description" content="Streetwear drop page for MUTTAQI." />
+  <meta name="twitter:image" content="assets/og-cover.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --white: #ffffff;
+      --muted: rgba(255, 255, 255, 0.62);
+      --line: rgba(255, 255, 255, 0.15);
+      --acid: #c8ff00;
+      --side: 1.2rem;
+      --max: 1260px;
+      --reveal-ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--white);
+      font-family: "DM Sans", system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      opacity: 1;
+      animation: pageEnter 500ms ease both;
+    }
+
+    /* Noise overlay using feTurbulence filter */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      background: #fff;
+      filter: url(#noiseFilter);
+      opacity: 0.04;
+      mix-blend-mode: soft-light;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: "Bebas Neue", sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 0.95;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(0.95rem, 2.9vw, 1.06rem);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ::selection {
+      background: var(--acid);
+      color: var(--bg);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--acid);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: min(100% - (var(--side) * 2), var(--max));
+      margin-inline: auto;
+    }
+
+    .section {
+      position: relative;
+      padding: clamp(3.2rem, 8vw, 7rem) 0;
+      content-visibility: auto;
+      contain-intrinsic-size: 800px;
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .js .reveal {
+      opacity: 0;
+      transform: translate3d(0, 40px, 0);
+      transition: transform 600ms var(--reveal-ease), opacity 600ms var(--reveal-ease);
+      will-change: transform, opacity;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* SECTION 1: HERO */
+    .hero {
+      min-height: 100dvh;
+      display: grid;
+      align-items: center;
+      padding: 2rem 0 1.2rem;
+      position: relative;
+    }
+
+    .hero-inner {
+      position: relative;
+    }
+
+    .hero-title {
+      font-size: clamp(5rem, 22vw, 14rem);
+      letter-spacing: 0.02em;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.01em;
+      line-height: 0.86;
+    }
+
+    .hero-letter {
+      position: relative;
+      display: inline-block;
+      color: var(--white);
+      clip-path: inset(0 0 0 0);
+    }
+
+    .js .hero-letter {
+      clip-path: inset(0 100% 0 0);
+      animation: letterReveal 700ms var(--reveal-ease) forwards;
+      animation-delay: calc(var(--i) * 60ms);
+      will-change: clip-path;
+    }
+
+    .hero-letter::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--white);
+      transform: scaleX(0) !important;
+      mix-blend-mode: difference;
+      pointer-events: none;
+      display: none;
+    }
+
+    .js .hero-letter::after {
+      display: block;
+      transform-origin: left;
+      animation: letterBar 700ms var(--reveal-ease) forwards;
+      animation-delay: calc(var(--i) * 60ms);
+    }
+
+    .hero-tagline {
+      margin-top: 1rem;
+      color: var(--acid);
+      font-size: clamp(0.82rem, 3vw, 1rem);
+      text-transform: uppercase;
+      letter-spacing: 0.4em;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .js .hero-tagline {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+      animation: fadeUp 500ms ease forwards;
+      animation-delay: 600ms;
+      will-change: transform, opacity;
+    }
+
+    .hero-ss {
+      position: absolute;
+      left: -0.45rem;
+      bottom: 0.5rem;
+      transform: rotate(-90deg);
+      transform-origin: left bottom;
+      font-family: "Bebas Neue", sans-serif;
+      color: rgba(255, 255, 255, 0.38);
+      letter-spacing: 0.2em;
+      font-size: 1rem;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      right: 0;
+      bottom: 0.5rem;
+      font-family: "Bebas Neue", sans-serif;
+      letter-spacing: 0.12em;
+      font-size: 0.95rem;
+      color: var(--white);
+      animation: bounce 1.5s ease-in-out infinite;
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* SECTION 2 + 5: MARQUEE */
+    .marquee {
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .marquee--acid {
+      background: var(--acid);
+      color: var(--bg);
+    }
+
+    .marquee--dark {
+      background: var(--bg);
+      color: var(--white);
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      align-items: center;
+      min-width: 100%;
+      will-change: transform;
+      animation: marqueeLeft 30s linear infinite;
+    }
+
+    .marquee--reverse .marquee-track {
+      animation-name: marqueeRight;
+    }
+
+    .marquee-item {
+      flex: 0 0 auto;
+      padding: 0.72rem 0;
+      margin-right: 2.3rem;
+      font-family: "Bebas Neue", sans-serif;
+      letter-spacing: 0.25em;
+      font-size: 1.1rem;
+    }
+
+    /* SECTION 3: BRAND STATEMENT */
+    .statement {
+      border-top: 1px solid var(--line);
+      padding-top: clamp(2.2rem, 7vw, 4rem);
+    }
+
+    .statement-inner {
+      position: relative;
+      max-width: 760px;
+    }
+
+    .statement-index {
+      position: absolute;
+      left: 0;
+      top: -1rem;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 18vw;
+      line-height: 0.8;
+      color: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .statement-title {
+      position: relative;
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      max-width: 9ch;
+      z-index: 1;
+    }
+
+    .statement-copy {
+      margin-top: 1.1rem;
+      max-width: 480px;
+    }
+
+    /* SECTION 4: FULL-BLEED IMAGE ZONE */
+    .piece-wrap {
+      width: 100%;
+      margin: 0;
+      position: relative;
+      overflow: hidden;
+      background: #1a1a1a;
+      aspect-ratio: 3 / 4;
+      transform: scale(1.04);
+      will-change: transform;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    @media (min-width: 900px) {
+      .piece-wrap {
+        aspect-ratio: 16 / 9;
+      }
+    }
+
+    .piece-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, #1a1a1a 8%, #2a2a2a 18%, #1a1a1a 33%);
+      background-size: 200% 100%;
+      animation: shimmer 1.8s linear infinite;
+      opacity: 0.9;
+    }
+
+    .piece-media {
+      position: absolute;
+      inset: 0;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      z-index: 1;
+      background-image: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.01) 38%, transparent 60%);
+    }
+
+    .piece-label {
+      position: absolute;
+      left: var(--side);
+      bottom: var(--side);
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(2.2rem, 9vw, 4rem);
+      z-index: 2;
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+    }
+
+    .piece-dot {
+      color: var(--acid);
+    }
+
+    /* SECTION 6: VALUES */
+    .values-grid {
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    .value {
+      border-top: 1px solid var(--line);
+      padding-top: 1rem;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .js .value {
+      opacity: 0;
+      transform: translate3d(0, 40px, 0);
+      transition: transform 600ms var(--reveal-ease), opacity 600ms var(--reveal-ease);
+      will-change: transform, opacity;
+    }
+
+    .value.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .value-num {
+      display: block;
+      font-family: "Bebas Neue", sans-serif;
+      color: var(--acid);
+      letter-spacing: 0.08em;
+      font-size: clamp(2.1rem, 8vw, 3.2rem);
+      line-height: 0.9;
+    }
+
+    .value-title {
+      margin-top: 0.3rem;
+      font-size: clamp(1.7rem, 6vw, 2.5rem);
+    }
+
+    .value-copy {
+      margin-top: 0.5rem;
+      max-width: 32ch;
+    }
+
+    /* SECTION 7: CTA */
+    .cta {
+      text-align: left;
+    }
+
+    .cta-title {
+      font-size: clamp(4rem, 15vw, 10rem);
+      line-height: 0.88;
+      letter-spacing: 0.02em;
+    }
+
+    .cta-action {
+      margin-top: 1rem;
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.35rem;
+      border-radius: 999px;
+      border: 2px solid var(--white);
+      background: transparent;
+      color: var(--white);
+      font-family: "DM Sans", system-ui, sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      font-size: 0.98rem;
+      touch-action: manipulation;
+    }
+
+    .cta-action:hover,
+    .cta-action:focus-visible,
+    .cta-action:active {
+      background: var(--white);
+      color: var(--bg);
+      outline: none;
+    }
+
+    /* FOOTER */
+    .footer {
+      padding: 1.5rem var(--side) 2rem;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.44);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+
+    @media (min-width: 820px) {
+      :root {
+        --side: 1.6rem;
+      }
+      .values-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero-ss {
+        left: -0.8rem;
+      }
+      .hero-scroll {
+        right: -0.05rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+      .hero-letter,
+      .hero-tagline,
+      .reveal,
+      .value {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+      }
+      .piece-wrap {
+        transform: none !important;
+      }
+    }
+
+    @keyframes letterReveal {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0 0 0 0); }
+    }
+
+    @keyframes letterBar {
+      0% { transform: scaleX(0); transform-origin: left; }
+      50% { transform: scaleX(1); transform-origin: left; }
+      51% { transform-origin: right; }
+      100% { transform: scaleX(0); transform-origin: right; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translate3d(0, 16px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -6px, 0); }
+    }
+
+    @keyframes marqueeLeft {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @keyframes marqueeRight {
+      from { transform: translate3d(-50%, 0, 0); }
+      to { transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    @keyframes pageEnter {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Brand",
+      "name": "MUTTAQI",
+      "url": "https://example.com",
+      "description": "MUTTAQI streetwear drop brand."
+    }
+  </script>
+</head>
+<body>
+  <!-- SVG filter for grain/noise overlay -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="noiseFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+  </svg>
+
+  <main>
+    <!-- SECTION 1: HERO -->
+    <header class="hero section">
+      <div class="container hero-inner">
+        <h1 class="hero-title" aria-label="MUTTAQI">
+          <span class="hero-letter" style="--i:0">M</span>
+          <span class="hero-letter" style="--i:1">U</span>
+          <span class="hero-letter" style="--i:2">T</span>
+          <span class="hero-letter" style="--i:3">T</span>
+          <span class="hero-letter" style="--i:4">A</span>
+          <span class="hero-letter" style="--i:5">Q</span>
+          <span class="hero-letter" style="--i:6">I</span>
+        </h1>
+        <p class="hero-tagline">WEAR YOUR IDENTITY</p>
+        <span class="hero-ss" aria-hidden="true">SS 2025</span>
+        <a href="#statement" class="hero-scroll" aria-label="Scroll to next section">↓ SCROLL</a>
+      </div>
+    </header>
+
+    <!-- SECTION 2: MARQUEE STRIP -->
+    <section class="marquee marquee--acid" aria-label="MUTTAQI marquee">
+      <div class="marquee-track" data-marquee-track data-text="MUTTAQI · WEAR YOUR IDENTITY · SS2025 · ">
+        <span class="marquee-item">MUTTAQI · WEAR YOUR IDENTITY · SS2025 · </span>
+      </div>
+    </section>
+
+    <!-- SECTION 3: BRAND STATEMENT -->
+    <section class="section" id="statement">
+      <div class="container statement reveal">
+        <div class="statement-inner">
+          <span class="statement-index" aria-hidden="true">01</span>
+          <h2 class="statement-title">NOT JUST A SHIRT.</h2>
+          <p class="statement-copy">
+            MUTTAQI is about identity in motion. Clean lines, premium feel, zero noise. Built for everyday wear with drop-page energy and purpose in every detail.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FULL-BLEED IMAGE ZONE -->
+    <section class="section">
+      <div class="piece-wrap" data-piece-parallax>
+        <!-- Replace background-image with your t-shirt photo src here -->
+        <!-- Recommended deploy path example: style="background-image:url('assets/tshirt.jpg')" -->
+        <div class="piece-media" aria-label="MUTTAQI t-shirt visual" role="img"></div>
+        <h2 class="piece-label">THE PIECE <span class="piece-dot">●</span></h2>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SECOND MARQUEE -->
+    <section class="marquee marquee--dark marquee--reverse" aria-label="Values marquee">
+      <div class="marquee-track" data-marquee-track data-text="QUALITY · PURPOSE · IDENTITY · MUTTAQI · ">
+        <span class="marquee-item">QUALITY · PURPOSE · IDENTITY · MUTTAQI · </span>
+      </div>
+    </section>
+
+    <!-- SECTION 6: VALUES -->
+    <section class="section">
+      <div class="container values-grid">
+        <article class="value" data-value-item>
+          <span class="value-num">01</span>
+          <h3 class="value-title">QUALITY</h3>
+          <p class="value-copy">Premium base materials and cut precision built to keep shape, color, and comfort over time.</p>
+        </article>
+        <article class="value" data-value-item>
+          <span class="value-num">02</span>
+          <h3 class="value-title">PURPOSE</h3>
+          <p class="value-copy">Every piece carries a clear identity: no random details, only strong essentials that matter.</p>
+        </article>
+        <article class="value" data-value-item>
+          <span class="value-num">03</span>
+          <h3 class="value-title">IDENTITY</h3>
+          <p class="value-copy">Designed for people who move between street, studio, and city with one consistent visual language.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 7: TELEGRAM CTA -->
+    <section class="section cta">
+      <div class="container reveal">
+        <h2 class="cta-title">GET DETAILS</h2>
+        <a class="cta-action" href="[INSERT_TELEGRAM_LINK]" target="_blank" rel="noopener noreferrer" aria-label="Open Telegram channel">
+          → OPEN TELEGRAM
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    © 2025 MUTTAQI — ALL RIGHTS RESERVED
+  </footer>
+
+  <script>
+    (function () {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Hero letters already in HTML for no-JS fallback
+
+      // Seamless marquee clones
+      document.querySelectorAll("[data-marquee-track]").forEach((track) => {
+        const text = track.dataset.text || "";
+        track.innerHTML = "";
+        for (let i = 0; i < 8; i += 1) {
+          const item = document.createElement("span");
+          item.className = "marquee-item";
+          item.textContent = text;
+          track.appendChild(item);
+        }
+      });
+
+      // Generic section reveal
+      const revealTargets = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          });
+        }, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+        revealTargets.forEach((node) => observer.observe(node));
+      } else {
+        revealTargets.forEach((node) => node.classList.add("is-visible"));
+      }
+
+      // Stagger values
+      const valueItems = document.querySelectorAll("[data-value-item]");
+      if ("IntersectionObserver" in window) {
+        const valuesObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            valueItems.forEach((item, index) => {
+              item.style.transitionDelay = reduceMotion ? "0ms" : (index * 100) + "ms";
+              item.classList.add("is-visible");
+            });
+            obs.disconnect();
+          });
+        }, { threshold: 0.2 });
+        if (valueItems.length) valuesObserver.observe(valueItems[0].parentElement);
+      } else {
+        valueItems.forEach((item) => item.classList.add("is-visible"));
+      }
+
+      // Image zone subtle scale reverse on scroll
+      const piece = document.querySelector("[data-piece-parallax]");
+      if (!reduceMotion && piece) {
+        let active = false;
+        let ticking = false;
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver((entries) => {
+            active = entries[0].isIntersecting;
+          }, { threshold: 0 });
+          io.observe(piece);
+        } else {
+          active = true;
+        }
+
+        const update = () => {
+          ticking = false;
+          if (!active) return;
+          const rect = piece.getBoundingClientRect();
+          const vh = window.innerHeight || 1;
+          const progress = Math.min(1, Math.max(0, 1 - rect.top / vh));
+          const scale = 1.04 - (progress * 0.04);
+          piece.style.transform = "scale(" + scale.toFixed(4) + ")";
+        };
+
+        window.addEventListener("scroll", () => {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(update);
+        }, { passive: true });
+        update();
+      }
+    })();
+  </script>
+</body>
+</html>
